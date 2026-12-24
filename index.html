@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facundo Espinola, desarrollador</title>
+<meta name="claude:search" content="Portafolio de un desarrollador de software de Formosa, Argentina. La portada es una cuadra ilustrada con lapachos donde cada negocio es un proyecto: se toca un local y se llega a su explicación. También se lo puede llamar portfolio, página personal o CV web.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Lilita+One&display=swap">
+<style>
+:root{color-scheme:light dark;
+--cielo:light-dark(#f7a8c0,#16264a);--sol:light-dark(#ffe58a,#f4efd8);--rio:light-dark(#5fb7bd,#1d4a63);--monte:light-dark(#3f8f8c,#12304a);
+--lapacho:light-dark(#d93a78,#a52c62);--lapacho2:light-dark(#ee6c9c,#c74a7f);--tronco:light-dark(#5a3040,#2b1a2c);
+--calle:light-dark(#12383f,#0a1b26);--bg:light-dark(#fff,#0f2230);--ink:light-dark(#12383f,#eef4f2);--suave:light-dark(#466167,#afc3c6);
+--vidrio:light-dark(#cdeef0,#ffd977);--linea:light-dark(#d5dfe0,#2b4453);--titulo:light-dark(#4a0f2b,#fff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,46px)}p{margin:0;max-width:62ch}
+.w{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+a{color:inherit}a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:var(--cielo);color:var(--titulo);overflow:hidden}
+.fondo{position:absolute;inset:0;width:100%;height:100%}
+nav{position:relative;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 22px;padding-top:10px}
+nav a{display:flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}nav a:hover{text-decoration:underline}
+.pres{position:relative;padding-block:18px clamp(120px,17vw,200px)}
+.pres h1{font-size:clamp(38px,6.4vw,52px)}.pres p{font-size:clamp(17px,2.2vw,20px);max-width:34ch;margin-top:12px;font-weight:500}
+.cuadra{position:relative;display:flex;align-items:flex-end;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding-top:10px;scrollbar-width:none}
+.cuadra>*{flex:1 0 120px;scroll-snap-align:center;display:block;text-decoration:none}
+.cuadra svg{display:block;width:100%;height:auto;overflow:visible}
+.cuadra .toldo{transition:transform .25s;transform-origin:50% 118px;transform-box:view-box}
+.cuadra a:hover .toldo,.cuadra a:focus-visible .toldo{transform:scaleY(.55)}
+.cuadra .luz{transition:fill .25s}.cuadra a:hover .luz,.cuadra a:focus-visible .luz{fill:#ffe58a}
+@media(max-width:900px){.fondo{top:130px;height:calc(100% - 130px)}.pres{padding-bottom:200px}}
+.vereda{position:relative;background:var(--calle);color:#fff;border-top:10px solid light-dark(#d9cfc6,#4b5a66)}
+.vereda p{padding-block:16px;font-weight:500}
+</style>
+<header class="hero" id="inicio">
+<svg class="fondo" viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<circle cx="760" cy="330" r="120" fill="var(--sol)"/>
+<path d="M0 420q150-34 320-14t330-8 300 6 250-12v320H0z" fill="var(--monte)"/>
+<path d="M0 440h1200v260H0z" fill="var(--rio)"/>
+<path d="M640 462h240M690 484h150M610 506h120" stroke="var(--sol)" stroke-width="6" stroke-linecap="round"/>
+<g id="arbol"><path d="M1010 560q14-120-4-210l-52-62 60 40 6-70 14 72 62-44-56 68q-10 100 6 206z" fill="var(--tronco)"/>
+<g fill="var(--lapacho)"><circle cx="940" cy="270" r="66"/><circle cx="1020" cy="215" r="84"/><circle cx="1112" cy="262" r="70"/><circle cx="1030" cy="295" r="50"/></g>
+<g fill="var(--lapacho2)"><circle cx="922" cy="250" r="42"/><circle cx="1000" cy="188" r="54"/><circle cx="1096" cy="240" r="42"/></g></g>
+<g fill="var(--lapacho2)"><ellipse cx="880" cy="380" rx="7" ry="4"/><ellipse cx="905" cy="350" rx="6" ry="4"/><ellipse cx="850" cy="410" rx="6" ry="4"/><ellipse cx="1150" cy="372" rx="7" ry="4"/></g>
+</svg>
+<div class="w">
+<nav aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
+<div class="pres"><h1>Facundo Espinola</h1>
+<p>Desarrollador de software en Formosa. Hago sistemas para los negocios de la cuadra.</p></div>
+<div class="cuadra" id="cuadra" role="group" aria-label="Elegí un local para ver el proyecto"></div>
+</div>
+<div class="vereda"><p class="w">Cada local es un proyecto. Tocá uno para entrar.</p></div>
+</header>
+
+<style>
+.proy{padding-block:clamp(40px,6vw,76px);border-bottom:1px solid var(--linea);scroll-margin-top:0}
+.proy>.w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.proy:nth-child(even) .muestra{order:-1}
+.proy h2+p{margin-top:12px;font-size:19px}
+.proy ul{padding-left:1.1em;margin:18px 0}.proy li{margin:6px 0}.proy li::marker{color:var(--lapacho)}
+.con{color:var(--suave);font-size:16px}.con b{color:var(--ink)}
+.estado{display:inline-block;margin-top:14px;padding:4px 12px;border-radius:6px;background:var(--calle);color:#fff;font-size:14px;font-weight:700}
+.muestra{border-radius:14px;padding:clamp(18px,4vw,44px);margin:0}
+.muestra img{display:block;width:100%;height:auto;border-radius:10px}.muestra img+img{margin-top:16px}
+.pant{background:#fff;color:#12383f;border-radius:10px;overflow:hidden;box-shadow:0 10px 0 #0003}
+.pant header{padding:12px 16px;color:#fff;font-weight:700}
+.fila{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-top:1px solid #e3eaea;font-size:15px}
+.fila b{white-space:nowrap}
+.prod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px}
+.prod div{text-align:center;font-size:14px}.prod svg{display:block;width:100%;border-radius:8px;margin-bottom:6px}
+figcaption{margin-top:20px;font-size:14px;font-weight:500;color:#fff}
+@media(max-width:680px){.proy>.w{grid-template-columns:minmax(0,1fr)}.proy .muestra{order:0!important}}
+</style>
+<main>
+<div id="proyectos"></div>
+
+<style>
+.yo{background:var(--lapacho);color:#fff;padding-block:clamp(44px,6vw,80px)}
+.yo .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px clamp(28px,6vw,80px)}
+.yo p{margin-top:14px;font-size:18px}
+dl{margin:0}dt{font-family:"Lilita One",Figtree,sans-serif;font-size:21px}dd{margin:2px 0 18px}
+.cont{background:var(--calle);color:#fff;padding-block:clamp(44px,6vw,80px)}
+.cont ul{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.cont li{background:#ffffff14;border-radius:10px;padding:16px 18px}.cont li b{display:block;font-size:19px}
+.cont li a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}.falta{color:#ffe58a}
+footer{background:var(--calle);color:#c3d3d5;font-size:15px;padding-bottom:28px}
+</style>
+<section class="yo" id="sobre-mi"><div class="w">
+<div><h2>Sobre mí</h2>
+<p>Estudio Desarrollo de Software y estoy en el tercer y último año de la carrera.</p>
+<p>También trabajo en una oficina de seguros, atendiendo y vendiendo. Por eso conozco el otro lado del mostrador: sé lo que pasa cuando un sistema es lento, confuso o te hace cargar dos veces lo mismo.</p></div>
+<dl><dt>Páginas y sistemas web</dt><dd>HTML, CSS, JavaScript, PHP, Node.js</dd>
+<dt>Apps para el celular</dt><dd>React Native con Expo, .NET MAUI</dd>
+<dt>Programas de escritorio</dt><dd>C# con Windows Forms</dd>
+<dt>Datos y publicación</dt><dd>MySQL, PostgreSQL, Render, Neon</dd></dl>
+</div></section>
+<section class="cont" id="contacto"><div class="w"><h2>¿Tenés un negocio en esta cuadra?</h2>
+<p style="margin-top:12px">Contame qué hacés a mano todos los días y vemos si se puede resolver con un sistema.</p>
+<ul id="contactos"></ul></div></section>
+</main>
+<footer><div class="w">Facundo Espinola, Formosa, Argentina</div></footer>
+
+<script>
+{
+/* ====== ACÁ SE EDITA ======
+   Contacto: completá "texto" y "link". Mientras el link esté vacío, se ve "Falta completar". */
+const contactos=[
+ {nombre:"WhatsApp",texto:"370 405-2371",link:"https://wa.me/5493704052371?text=Hola%20Facundo%2C%20vi%20tu%20portafolio"},
+ {nombre:"Correo",texto:"facundo.espinola.75@gmail.com",link:"mailto:facundo.espinola.75@gmail.com"},
+ {nombre:"GitHub",texto:"facuespinola",link:"https://github.com/facuespinola"}
+ // LinkedIn, para más adelante: ,{nombre:"LinkedIn",texto:"Facundo Espinola",link:"https://www.linkedin.com/in/tuusuario"}
+];
+const ropa='<path d="M34 26l16-8q10 9 20 0l16 8 10 20-14 6v44H38V52l-14-6z" fill="C"/>',
+zapa='<path d="M14 78V48q12 8 24-6l26 22q30 2 40 14v8H14z" fill="C"/><path d="M14 86h92v8H14z" fill="#12383f"/><path d="M48 52l-8 8M57 59l-8 8" stroke="#fff" stroke-width="4"/>',
+body='<path d="M36 22q24 14 48 0l12 18-16 8v26L68 96H52L40 74V48l-16-8z" fill="C"/>',
+frasco='<path d="M50 18h20v14H50z" fill="#12383f"/><rect x="38" y="34" width="44" height="60" rx="8" fill="C"/><path d="M46 56h28v18H46z" fill="#fff"/>';
+/* Capturas: agregá  fotos:["img/seguros-1.png","img/seguros-2.png"]  al proyecto y reemplazan al dibujo.
+   Para sumar un proyecto, copiá un bloque { ... } y cambiá los textos. */
+const proyectos=[
+{id:"seguros",cartel:"Seguros",color:"#1763b0",toldo:"#f28a1e",alto:26,
+ titulo:"Cobros de una oficina de seguros",
+ intro:"Varias personas cobran desde computadoras distintas. El sistema junta todo en un solo lugar y deja claro quién cobró, cuánto y cómo.",
+ hace:["Registra cada cobro con su póliza, patente y medio de pago","Arma la planilla en PDF o Excel","Hace el cierre de caja del turno mañana y del turno tarde","Tiene una app Android para seguir los montos y dejar notas a la oficina"],
+ con:"Node.js, Express, PostgreSQL, React Native",estado:"Funcionando en la nube",
+ cab:"Cobros de hoy",filas:[["Efectivo","$ 184.000"],["Débito","$ 96.500"],["Crédito","$ 132.000"],["Transferencia","$ 75.200"]],
+ icono:'<path d="M100 146l26 9v20q0 20-26 30-26-10-26-30v-20z" fill="#1763b0"/><path d="M88 176l9 9 16-18" stroke="#fff" stroke-width="6" fill="none"/>'},
+{id:"alquileres",cartel:"Alquileres",color:"#e2553d",toldo:"#fff3dc",alto:0,
+ titulo:"Alquileres para una inmobiliaria",
+ intro:"El inquilino usa una app en el celular y la inmobiliaria trabaja desde la computadora, los dos con la misma información.",
+ hace:["App móvil para los inquilinos","Programa de escritorio para la inmobiliaria","Un servicio central que conecta los dos con la base de datos"],
+ con:"C#, ASP.NET Core, .NET MAUI, Windows Forms, base compatible con MySQL",estado:"Proyecto de la carrera, en equipo de tres",
+ cab:"Alquileres",filas:[["Depto. centro","Al día"],["Casa 3 ambientes","Vence el 10"],["Local comercial","Al día"]],
+ icono:'<path d="M68 176l32-28 32 28v28H68z" fill="#e2553d"/><path d="M92 204v-20h16v20z" fill="#fff"/>'},
+/* Local vacío: reemplazá esta línea por un bloque como los otros cuando tengas el proyecto. */
+{vacio:true,color:"#7d8f94",alto:44},
+{id:"leia",cartel:"LEIA",color:"#f0c14b",toldo:"#d93a78",alto:12,tinta:"#4a0f2b",
+ titulo:"LEIA, tienda de ropa",
+ intro:"Una tienda web de ropa de mujer, ropa de bebé y cuidado personal, con la parte de adentro para manejar los productos.",
+ hace:["Muestra los productos por rubro","Permite cargar, modificar y dar de baja productos sin tocar código"],
+ con:"HTML, CSS, PHP, MySQL",estado:"Tienda web",
+ cab:"Novedades",prods:[["Mujer",ropa,"#d93a78"],["Bebé",body,"#4ba3a8"],["Cuidado",frasco,"#e8963a"]],
+ icono:'<g transform="translate(52 136) scale(.8)">'+ropa.replace("C","#d93a78")+'</g>'},
+{id:"zapatillas",cartel:"Zapatillas",color:"#17857f",toldo:"#ffe58a",alto:32,
+ titulo:"Tienda de zapatillas",
+ intro:"Una tienda de zapatillas, ropa y perfumes con un estilo propio, más urbano.",
+ hace:["Alta, baja, modificación y listado de productos","Los datos quedan guardados en una base, no en la página"],
+ con:"HTML, CSS, JavaScript, PHP y base de datos",estado:"En desarrollo",
+ cab:"Catálogo",prods:[["Zapatillas",zapa,"#17857f"],["Ropa",ropa,"#e2553d"],["Perfumes",frasco,"#3a3f9e"]],
+ icono:'<g transform="translate(40 118)">'+zapa.replace("C","#17857f")+'</g>'}
+];
+/* ====== HASTA ACÁ ====== */
+
+const $=i=>document.getElementById(i);
+const rayas=c=>[0,1,2,3,4,5,6,7].map(i=>`<path d="M${14+i*21.5} 118h21.5v24a10.75 10 0 0 1-21.5 0z" fill="${i%2?"#fff":c}"/>`).join("");
+$("cuadra").innerHTML=proyectos.map(p=>{const y=44-p.alto,t=p.tinta||"#fff";
+if(p.vacio)return `<div class="local" aria-hidden="true"><svg viewBox="0 0 200 270"><path d="M6 ${y+14}h188v${256-y}H6z" fill="${p.color}"/><path d="M150 ${y+14}h44v${256-y}h-44z" fill="#0002"/><path d="M0 ${y}h200v14H0z" fill="#a9b7ba"/><rect x="24" y="66" width="152" height="42" rx="4" fill="#fff" opacity=".85"/><path d="M20 128h160v130H20z" fill="#c3ced0"/><path d="M20 142h160M20 156h160M20 170h160M20 184h160M20 198h160M20 212h160M20 226h160M20 240h160" stroke="#93a3a7" stroke-width="3"/><path d="M88 248h24v6H88z" fill="#12383f"/><path d="M6 258h188v12H6z" fill="#0003"/></svg></div>`;
+return `<a href="#${p.id}" aria-label="${p.cartel}: ${p.titulo}"><svg viewBox="0 0 200 270" aria-hidden="true">
+<path d="M6 ${y+14}h188v${256-y}H6z" fill="${p.color}"/><path d="M150 ${y+14}h44v${256-y}h-44z" fill="#0002"/><path d="M0 ${y}h200v14H0z" fill="${p.color}"/><path d="M0 ${y}h200v14H0z" fill="#fff5"/>
+<text x="100" y="98" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="34" fill="${t}">${p.cartel}</text>
+<rect class="luz" x="20" y="128" width="116" height="86" fill="var(--vidrio)"/><g transform="translate(-22 0)">${p.icono}</g><path d="M20 214h116v8H20z" fill="#0004"/>
+<rect x="146" y="128" width="38" height="142" fill="#12383f"/><rect class="luz" x="152" y="140" width="26" height="70" fill="var(--vidrio)"/><circle cx="153" cy="222" r="3.5" fill="#ffe58a"/>
+<path d="M14 142h172v14H14z" fill="#0003"/><g class="toldo">${rayas(p.toldo)}</g><path d="M6 258h140v12H6z" fill="#0003"/></svg></a>`}).join("");
+
+$("proyectos").innerHTML=proyectos.filter(p=>!p.vacio).map(p=>`<section class="proy" id="${p.id}"><div class="w"><div><h2>${p.titulo}</h2><p>${p.intro}</p>
+<ul>${p.hace.map(h=>`<li>${h}</li>`).join("")}</ul><p class="con"><b>Hecho con:</b> ${p.con}</p><span class="estado">${p.estado}</span></div>
+<figure class="muestra" style="background:${p.color}">${p.fotos?p.fotos.map((u,i)=>`<img src="${u}" alt="Captura ${i+1} de ${p.titulo}" loading="lazy">`).join(""):`<div class="pant"><header style="background:#12383f">${p.cab}</header>
+${p.filas?p.filas.map(f=>`<div class="fila"><span>${f[0]}</span><b>${f[1]}</b></div>`).join(""):`<div class="prod">${p.prods.map(x=>`<div><svg viewBox="0 0 120 112" aria-hidden="true"><path d="M0 0h120v112H0z" fill="#e6f1f1"/>${x[1].replace("C",x[2])}</svg>${x[0]}</div>`).join("")}</div>`}
+</div><figcaption style="color:${p.tinta||"#fff"}">Dibujo con datos de ejemplo</figcaption>`}</figure></div></section>`).join("");
+
+$("contactos").innerHTML=contactos.map(c=>`<li><b>${c.nombre}</b>${c.link?`<a href="${c.link}">${c.texto||c.link}</a>`:'<span class="falta">Falta completar</span>'}</li>`).join("");
+if(location.hash.length>1)$(location.hash.slice(1))?.scrollIntoView();
+}
+</script>
+</body>
+</html>
