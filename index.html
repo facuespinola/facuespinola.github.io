@@ -70,7 +70,14 @@ nav a{display:flex;align-items:center;min-height:44px;font-weight:700;text-decor
 .con{color:var(--suave);font-size:16px}.con b{color:var(--ink)}
 .estado{display:inline-block;margin-top:14px;padding:4px 12px;border-radius:6px;background:var(--calle);color:#fff;font-size:14px;font-weight:700}
 .muestra{border-radius:14px;padding:clamp(18px,4vw,44px);margin:0}
-.muestra img{display:block;width:100%;height:auto;border-radius:10px}.muestra img+img{margin-top:16px}
+.proy.con-fotos>.w{grid-template-columns:minmax(0,1fr)}.proy.con-fotos .muestra{order:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,32px)}
+.foto:first-child,.nota{grid-column:1/-1}.foto button{display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 8px 0 #0002}
+.foto button:focus-visible{outline:3px solid currentColor;outline-offset:3px}.foto img{display:block;width:100%;height:auto}
+.foto:not(:first-child) img{aspect-ratio:var(--prop,1586/538);object-fit:cover;object-position:top}.foto p{margin-top:18px;font-size:16px;font-weight:700}.nota{font-size:14px}
+@media(min-width:681px){.proy.con-fotos .con-movil{grid-template-columns:minmax(0,1fr) minmax(0,1.62fr)}.con-movil .foto:first-child{grid-column:1;grid-row:1/3}}
+.con-movil .foto:first-child button{border:8px solid #10181d;border-radius:30px;background:#10181d}.con-movil .foto:first-child img{border-radius:20px}.con-movil .foto:not(:first-child) img{aspect-ratio:auto}
+#visor{border:0;padding:0;margin:auto;width:min(96vw,1586px);max-width:none;max-height:94vh;background:#fff;border-radius:10px;overflow:auto}#visor::backdrop{background:#000c}
+#visor img{display:block;width:100%;min-width:900px;height:auto}#visor button{position:sticky;left:10px;top:10px;float:left;z-index:1;margin:10px 0 -54px 10px;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:#12383f;color:#fff;font:700 16px Figtree,sans-serif;cursor:pointer}
 .pant{background:#fff;color:#12383f;border-radius:10px;overflow:hidden;box-shadow:0 10px 0 #0003}
 .pant header{padding:12px 16px;color:#fff;font-weight:700}
 .fila{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-top:1px solid #e3eaea;font-size:15px}
@@ -78,7 +85,7 @@ nav a{display:flex;align-items:center;min-height:44px;font-weight:700;text-decor
 .prod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px}
 .prod div{text-align:center;font-size:14px}.prod svg{display:block;width:100%;border-radius:8px;margin-bottom:6px}
 figcaption{margin-top:20px;font-size:14px;font-weight:500;color:#fff}
-@media(max-width:680px){.proy>.w{grid-template-columns:minmax(0,1fr)}.proy .muestra{order:0!important}}
+@media(max-width:680px){.proy>.w{grid-template-columns:minmax(0,1fr)}.proy .muestra{order:0!important}.con-movil .foto:first-child{width:min(240px,100%);margin:auto}.proy.con-fotos .muestra{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main>
 <div id="proyectos"></div>
@@ -96,17 +103,18 @@ footer{background:var(--calle);color:#c3d3d5;font-size:15px;padding-bottom:28px}
 </style>
 <section class="yo" id="sobre-mi"><div class="w">
 <div><h2>Sobre mí</h2>
-<p>Estudio Desarrollo de Software y estoy en el tercer y último año de la carrera.</p>
+<p>Soy técnico en Desarrollo de Software y operador de PC, con experiencia en programación web, móvil y de escritorio.</p>
 <p>También trabajo en una oficina de seguros, atendiendo y vendiendo. Por eso conozco el otro lado del mostrador: sé lo que pasa cuando un sistema es lento, confuso o te hace cargar dos veces lo mismo.</p></div>
 <dl><dt>Páginas y sistemas web</dt><dd>HTML, CSS, JavaScript, PHP, Node.js</dd>
 <dt>Apps para el celular</dt><dd>React Native con Expo, .NET MAUI</dd>
 <dt>Programas de escritorio</dt><dd>C# con Windows Forms</dd>
 <dt>Datos y publicación</dt><dd>MySQL, PostgreSQL, Render, Neon</dd></dl>
 </div></section>
-<section class="cont" id="contacto"><div class="w"><h2>¿Tenés un negocio en esta cuadra?</h2>
-<p style="margin-top:12px">Contame qué hacés a mano todos los días y vemos si se puede resolver con un sistema.</p>
+<section class="cont" id="contacto"><div class="w"><h2>¿Tu negocio necesita automatizarse o actualizarse?</h2>
+<p style="margin-top:12px">Contame qué tarea te lleva más tiempo o qué sistema te quedó viejo, y vemos juntos cómo resolverlo.</p>
 <ul id="contactos"></ul></div></section>
 </main>
+<dialog id="visor" aria-label="Captura ampliada"><button type="button" id="cerrar">Cerrar</button><img alt=""></dialog>
 <footer><div class="w">Facundo Espinola, Formosa, Argentina</div></footer>
 
 <script>
@@ -123,37 +131,41 @@ const ropa='<path d="M34 26l16-8q10 9 20 0l16 8 10 20-14 6v44H38V52l-14-6z" fill
 zapa='<path d="M14 78V48q12 8 24-6l26 22q30 2 40 14v8H14z" fill="C"/><path d="M14 86h92v8H14z" fill="#12383f"/><path d="M48 52l-8 8M57 59l-8 8" stroke="#fff" stroke-width="4"/>',
 body='<path d="M36 22q24 14 48 0l12 18-16 8v26L68 96H52L40 74V48l-16-8z" fill="C"/>',
 frasco='<path d="M50 18h20v14H50z" fill="#12383f"/><rect x="38" y="34" width="44" height="60" rx="8" fill="C"/><path d="M46 56h28v18H46z" fill="#fff"/>';
-/* Capturas: agregá  fotos:["img/seguros-1.png","img/seguros-2.png"]  al proyecto y reemplazan al dibujo.
+/* Capturas: agregá  fotos:[["img/seguros-1.jpg","Qué se ve"],["img/seguros-2.jpg","Qué se ve"]]  al proyecto y reemplazan al dibujo.
    Para sumar un proyecto, copiá un bloque { ... } y cambiá los textos. */
 const proyectos=[
 {id:"seguros",cartel:"Seguros",color:"#1763b0",toldo:"#f28a1e",alto:26,
  titulo:"Cobros de una oficina de seguros",
  intro:"Varias personas cobran desde computadoras distintas. El sistema junta todo en un solo lugar y deja claro quién cobró, cuánto y cómo.",
- hace:["Registra cada cobro con su póliza, patente y medio de pago","Arma la planilla en PDF o Excel","Hace el cierre de caja del turno mañana y del turno tarde","Tiene una app Android para seguir los montos y dejar notas a la oficina"],
- con:"Node.js, Express, PostgreSQL, React Native",estado:"Funcionando en la nube",
+ hace:["Registra cada cobro con su póliza, patente y medio de pago","Encuentra al asegurado por nombre, patente o número de póliza","Arma la planilla en PDF o Excel","Hace el cierre de caja del turno mañana y del turno tarde","Tiene una app Android para seguir los montos y dejar notas a la oficina"],
+ con:"Node.js, Express, PostgreSQL, React Native",estado:"Funcionando en la nube",proporcion:"604/300",nota:"Los datos de los clientes están tapados.",
+ fotos:[["img/seguros-cobros.jpg","Cobros registrados, con filtros y descarga en PDF o Excel"],["img/seguros-nuevo.jpg","Carga de un cobro nuevo"],["img/seguros-ingreso.jpg","Cada persona entra con su usuario"]],
  cab:"Cobros de hoy",filas:[["Efectivo","$ 184.000"],["Débito","$ 96.500"],["Crédito","$ 132.000"],["Transferencia","$ 75.200"]],
  icono:'<path d="M100 146l26 9v20q0 20-26 30-26-10-26-30v-20z" fill="#1763b0"/><path d="M88 176l9 9 16-18" stroke="#fff" stroke-width="6" fill="none"/>'},
 {id:"alquileres",cartel:"Alquileres",color:"#e2553d",toldo:"#fff3dc",alto:0,
  titulo:"Alquileres para una inmobiliaria",
  intro:"El inquilino usa una app en el celular y la inmobiliaria trabaja desde la computadora, los dos con la misma información.",
- hace:["App móvil para los inquilinos","Programa de escritorio para la inmobiliaria","Un servicio central que conecta los dos con la base de datos"],
- con:"C#, ASP.NET Core, .NET MAUI, Windows Forms, base compatible con MySQL",estado:"Proyecto de la carrera, en equipo de tres",
+ hace:["App para los inquilinos, en el celular y también en Windows","Muestra casas, departamentos y quintas con foto, zona y precio por mes","Tiene buscador, favoritos y una sección de contratos","Programa de escritorio para la inmobiliaria","Un servicio central que conecta los dos con la base de datos"],
+ con:"C#, ASP.NET Core, .NET MAUI, Windows Forms, base compatible con MySQL",estado:"Proyecto de la carrera, en equipo de tres",movil:true,
+ fotos:[["img/alquileres-celular.jpg","La app en el celular"],["img/alquileres-inicio.jpg","Propiedades destacadas, en Windows"],["img/alquileres-ingreso.jpg","Ingreso, en Windows"]],
  cab:"Alquileres",filas:[["Depto. centro","Al día"],["Casa 3 ambientes","Vence el 10"],["Local comercial","Al día"]],
  icono:'<path d="M68 176l32-28 32 28v28H68z" fill="#e2553d"/><path d="M92 204v-20h16v20z" fill="#fff"/>'},
 /* Local vacío: reemplazá esta línea por un bloque como los otros cuando tengas el proyecto. */
 {vacio:true,color:"#7d8f94",alto:44},
 {id:"leia",cartel:"LEIA",color:"#f0c14b",toldo:"#d93a78",alto:12,tinta:"#4a0f2b",
- titulo:"LEIA, tienda de ropa",
- intro:"Una tienda web de ropa de mujer, ropa de bebé y cuidado personal, con la parte de adentro para manejar los productos.",
- hace:["Muestra los productos por rubro","Permite cargar, modificar y dar de baja productos sin tocar código"],
- con:"HTML, CSS, PHP, MySQL",estado:"Tienda web",
+ titulo:"LEIA, gestión de una tienda de ropa",
+ intro:"El sistema con el que se maneja por dentro una tienda de ropa de mujer, ropa de bebé y cuidado personal: qué hay, qué se vendió y a quién.",
+ hace:["Carga, modifica y da de baja productos, categorías y clientes","Registra cada venta y la encuentra por producto, cliente o fecha","Muestra al entrar lo recaudado, las últimas ventas y lo que hay que reponer","Arma reportes por fecha y los descarga en PDF"],
+ con:"HTML, CSS, PHP, MySQL",estado:"Sistema web con usuario y contraseña",
+ fotos:[["img/leia-panel.jpg","Inicio: lo recaudado, las últimas ventas y qué reponer"],["img/leia-ventas.jpg","Ventas, con buscador por producto, cliente y fecha"],["img/leia-reportes.jpg","Reporte de ventas listo para bajar en PDF"]],
  cab:"Novedades",prods:[["Mujer",ropa,"#d93a78"],["Bebé",body,"#4ba3a8"],["Cuidado",frasco,"#e8963a"]],
  icono:'<g transform="translate(52 136) scale(.8)">'+ropa.replace("C","#d93a78")+'</g>'},
 {id:"zapatillas",cartel:"Zapatillas",color:"#17857f",toldo:"#ffe58a",alto:32,
- titulo:"Tienda de zapatillas",
+ titulo:"Kicks Lab, tienda de zapatillas",
  intro:"Una tienda de zapatillas, ropa y perfumes con un estilo propio, más urbano.",
- hace:["Alta, baja, modificación y listado de productos","Los datos quedan guardados en una base, no en la página"],
- con:"HTML, CSS, JavaScript, PHP y base de datos",estado:"En desarrollo",
+ hace:["La tienda muestra los productos por categoría: zapatillas, ropa y perfumes","Desde el panel se cargan productos con foto, precio, oferta, talles y stock","Se buscan por nombre o marca y se filtran por categoría o estado","Avisa qué productos quedaron sin stock"],
+ con:"HTML, CSS, JavaScript, PHP y base de datos",estado:"En desarrollo",proporcion:"1580/659",
+ fotos:[["img/zapatillas-tienda.jpg","La tienda, como la ve el cliente"],["img/zapatillas-panel.jpg","Panel de productos, con stock y estado"],["img/zapatillas-nuevo.jpg","Carga de un producto nuevo"]],
  cab:"Catálogo",prods:[["Zapatillas",zapa,"#17857f"],["Ropa",ropa,"#e2553d"],["Perfumes",frasco,"#3a3f9e"]],
  icono:'<g transform="translate(40 118)">'+zapa.replace("C","#17857f")+'</g>'}
 ];
@@ -170,13 +182,16 @@ return `<a href="#${p.id}" aria-label="${p.cartel}: ${p.titulo}"><svg viewBox="0
 <rect x="146" y="128" width="38" height="142" fill="#12383f"/><rect class="luz" x="152" y="140" width="26" height="70" fill="var(--vidrio)"/><circle cx="153" cy="222" r="3.5" fill="#ffe58a"/>
 <path d="M14 142h172v14H14z" fill="#0003"/><g class="toldo">${rayas(p.toldo)}</g><path d="M6 258h140v12H6z" fill="#0003"/></svg></a>`}).join("");
 
-$("proyectos").innerHTML=proyectos.filter(p=>!p.vacio).map(p=>`<section class="proy" id="${p.id}"><div class="w"><div><h2>${p.titulo}</h2><p>${p.intro}</p>
+$("proyectos").innerHTML=proyectos.filter(p=>!p.vacio).map(p=>`<section class="proy${p.fotos?" con-fotos":""}" id="${p.id}"><div class="w"><div><h2>${p.titulo}</h2><p>${p.intro}</p>
 <ul>${p.hace.map(h=>`<li>${h}</li>`).join("")}</ul><p class="con"><b>Hecho con:</b> ${p.con}</p><span class="estado">${p.estado}</span></div>
-<figure class="muestra" style="background:${p.color}">${p.fotos?p.fotos.map((u,i)=>`<img src="${u}" alt="Captura ${i+1} de ${p.titulo}" loading="lazy">`).join(""):`<div class="pant"><header style="background:#12383f">${p.cab}</header>
+<figure class="muestra${p.movil?" con-movil":""}" style="background:${p.color};color:${p.tinta||"#fff"}${p.proporcion?`;--prop:${p.proporcion}`:""}">${p.fotos?p.fotos.map(([u,t])=>`<div class="foto"><button type="button" data-foto="${u}" aria-label="Ampliar captura. ${t}"><img src="${u}" alt="${t}"></button><p>${t}</p></div>`).join("")+`<p class="nota">Tocá una captura para agrandarla. ${p.nota||"Datos de prueba."}</p>`:`<div class="pant"><header style="background:#12383f">${p.cab}</header>
 ${p.filas?p.filas.map(f=>`<div class="fila"><span>${f[0]}</span><b>${f[1]}</b></div>`).join(""):`<div class="prod">${p.prods.map(x=>`<div><svg viewBox="0 0 120 112" aria-hidden="true"><path d="M0 0h120v112H0z" fill="#e6f1f1"/>${x[1].replace("C",x[2])}</svg>${x[0]}</div>`).join("")}</div>`}
 </div><figcaption style="color:${p.tinta||"#fff"}">Dibujo con datos de ejemplo</figcaption>`}</figure></div></section>`).join("");
 
 $("contactos").innerHTML=contactos.map(c=>`<li><b>${c.nombre}</b>${c.link?`<a href="${c.link}">${c.texto||c.link}</a>`:'<span class="falta">Falta completar</span>'}</li>`).join("");
+const visor=$("visor"),grande=visor.querySelector("img");
+$("proyectos").addEventListener("click",e=>{const b=e.target.closest("[data-foto]");if(!b)return;const n=b.querySelector("img").naturalWidth;visor.style.width=`min(96vw,${n}px)`;grande.style.minWidth=Math.min(900,n)+"px";grande.src=b.dataset.foto;grande.alt=b.querySelector("img").alt;visor.showModal();visor.scrollTo(0,0)});
+$("cerrar").addEventListener("click",()=>visor.close());visor.addEventListener("click",e=>{if(e.target===visor)visor.close()});
 if(location.hash.length>1)$(location.hash.slice(1))?.scrollIntoView();
 }
 </script>
