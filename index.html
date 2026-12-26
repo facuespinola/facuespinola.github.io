@@ -131,7 +131,7 @@ const ropa='<path d="M34 26l16-8q10 9 20 0l16 8 10 20-14 6v44H38V52l-14-6z" fill
 zapa='<path d="M14 78V48q12 8 24-6l26 22q30 2 40 14v8H14z" fill="C"/><path d="M14 86h92v8H14z" fill="#12383f"/><path d="M48 52l-8 8M57 59l-8 8" stroke="#fff" stroke-width="4"/>',
 body='<path d="M36 22q24 14 48 0l12 18-16 8v26L68 96H52L40 74V48l-16-8z" fill="C"/>',
 frasco='<path d="M50 18h20v14H50z" fill="#12383f"/><rect x="38" y="34" width="44" height="60" rx="8" fill="C"/><path d="M46 56h28v18H46z" fill="#fff"/>';
-/* Capturas: agregá  fotos:[["img/seguros-1.jpg","Qué se ve"],["img/seguros-2.jpg","Qué se ve"]]  al proyecto y reemplazan al dibujo.
+/* Capturas: agregá  fotos:[["seguros-1.jpg","Qué se ve"],["seguros-2.jpg","Qué se ve"]]  al proyecto y reemplazan al dibujo.
    Para sumar un proyecto, copiá un bloque { ... } y cambiá los textos. */
 const proyectos=[
 {id:"seguros",cartel:"Seguros",color:"#1763b0",toldo:"#f28a1e",alto:26,
@@ -139,7 +139,7 @@ const proyectos=[
  intro:"Varias personas cobran desde computadoras distintas. El sistema junta todo en un solo lugar y deja claro quién cobró, cuánto y cómo.",
  hace:["Registra cada cobro con su póliza, patente y medio de pago","Encuentra al asegurado por nombre, patente o número de póliza","Arma la planilla en PDF o Excel","Hace el cierre de caja del turno mañana y del turno tarde","Tiene una app Android para seguir los montos y dejar notas a la oficina"],
  con:"Node.js, Express, PostgreSQL, React Native",estado:"Funcionando en la nube",proporcion:"604/300",nota:"Los datos de los clientes están tapados.",
- fotos:[["img/seguros-cobros.jpg","Cobros registrados, con filtros y descarga en PDF o Excel"],["img/seguros-nuevo.jpg","Carga de un cobro nuevo"],["img/seguros-ingreso.jpg","Cada persona entra con su usuario"]],
+ fotos:[["seguros-cobros.jpg","Cobros registrados, con filtros y descarga en PDF o Excel"],["seguros-nuevo.jpg","Carga de un cobro nuevo"],["seguros-ingreso.jpg","Cada persona entra con su usuario"]],
  cab:"Cobros de hoy",filas:[["Efectivo","$ 184.000"],["Débito","$ 96.500"],["Crédito","$ 132.000"],["Transferencia","$ 75.200"]],
  icono:'<path d="M100 146l26 9v20q0 20-26 30-26-10-26-30v-20z" fill="#1763b0"/><path d="M88 176l9 9 16-18" stroke="#fff" stroke-width="6" fill="none"/>'},
 {id:"alquileres",cartel:"Alquileres",color:"#e2553d",toldo:"#fff3dc",alto:0,
@@ -147,7 +147,7 @@ const proyectos=[
  intro:"El inquilino usa una app en el celular y la inmobiliaria trabaja desde la computadora, los dos con la misma información.",
  hace:["App para los inquilinos, en el celular y también en Windows","Muestra casas, departamentos y quintas con foto, zona y precio por mes","Tiene buscador, favoritos y una sección de contratos","Programa de escritorio para la inmobiliaria","Un servicio central que conecta los dos con la base de datos"],
  con:"C#, ASP.NET Core, .NET MAUI, Windows Forms, base compatible con MySQL",estado:"Proyecto de la carrera, en equipo de tres",movil:true,
- fotos:[["img/alquileres-celular.jpg","La app en el celular"],["img/alquileres-inicio.jpg","Propiedades destacadas, en Windows"],["img/alquileres-ingreso.jpg","Ingreso, en Windows"]],
+ fotos:[["alquileres-celular.jpg","La app en el celular"],["alquileres-inicio.jpg","Propiedades destacadas, en Windows"],["alquileres-ingreso.jpg","Ingreso, en Windows"]],
  cab:"Alquileres",filas:[["Depto. centro","Al día"],["Casa 3 ambientes","Vence el 10"],["Local comercial","Al día"]],
  icono:'<path d="M68 176l32-28 32 28v28H68z" fill="#e2553d"/><path d="M92 204v-20h16v20z" fill="#fff"/>'},
 /* Local vacío: reemplazá esta línea por un bloque como los otros cuando tengas el proyecto. */
@@ -157,7 +157,7 @@ const proyectos=[
  intro:"El sistema con el que se maneja por dentro una tienda de ropa de mujer, ropa de bebé y cuidado personal: qué hay, qué se vendió y a quién.",
  hace:["Carga, modifica y da de baja productos, categorías y clientes","Registra cada venta y la encuentra por producto, cliente o fecha","Muestra al entrar lo recaudado, las últimas ventas y lo que hay que reponer","Arma reportes por fecha y los descarga en PDF"],
  con:"HTML, CSS, PHP, MySQL",estado:"Sistema web con usuario y contraseña",
- fotos:[["img/leia-panel.jpg","Inicio: lo recaudado, las últimas ventas y qué reponer"],["img/leia-ventas.jpg","Ventas, con buscador por producto, cliente y fecha"],["img/leia-reportes.jpg","Reporte de ventas listo para bajar en PDF"]],
+ fotos:[["leia-panel.jpg","Inicio: lo recaudado, las últimas ventas y qué reponer"],["leia-ventas.jpg","Ventas, con buscador por producto, cliente y fecha"],["leia-reportes.jpg","Reporte de ventas listo para bajar en PDF"]],
  cab:"Novedades",prods:[["Mujer",ropa,"#d93a78"],["Bebé",body,"#4ba3a8"],["Cuidado",frasco,"#e8963a"]],
  icono:'<g transform="translate(52 136) scale(.8)">'+ropa.replace("C","#d93a78")+'</g>'},
 {id:"zapatillas",cartel:"Zapatillas",color:"#17857f",toldo:"#ffe58a",alto:32,
@@ -165,7 +165,7 @@ const proyectos=[
  intro:"Una tienda de zapatillas, ropa y perfumes con un estilo propio, más urbano.",
  hace:["La tienda muestra los productos por categoría: zapatillas, ropa y perfumes","Desde el panel se cargan productos con foto, precio, oferta, talles y stock","Se buscan por nombre o marca y se filtran por categoría o estado","Avisa qué productos quedaron sin stock"],
  con:"HTML, CSS, JavaScript, PHP y base de datos",estado:"En desarrollo",proporcion:"1580/659",
- fotos:[["img/zapatillas-tienda.jpg","La tienda, como la ve el cliente"],["img/zapatillas-panel.jpg","Panel de productos, con stock y estado"],["img/zapatillas-nuevo.jpg","Carga de un producto nuevo"]],
+ fotos:[["zapatillas-tienda.jpg","La tienda, como la ve el cliente"],["zapatillas-panel.jpg","Panel de productos, con stock y estado"],["zapatillas-nuevo.jpg","Carga de un producto nuevo"]],
  cab:"Catálogo",prods:[["Zapatillas",zapa,"#17857f"],["Ropa",ropa,"#e2553d"],["Perfumes",frasco,"#3a3f9e"]],
  icono:'<g transform="translate(40 118)">'+zapa.replace("C","#17857f")+'</g>'}
 ];
